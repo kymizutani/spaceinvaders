@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 PYTHON="${PYTHON:-python3}"
 VENV=".venv"
 # Release version shown in the macOS About dialog; bump together with the release tag.
-VERSION="${VERSION:-1.0.5}"
+VERSION="${VERSION:-1.0.6}"
 
 if [ ! -x "$VENV/bin/python" ]; then
   "$PYTHON" -m venv "$VENV"

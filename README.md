@@ -14,6 +14,24 @@ pip install -r requirements.txt
 python invaders.py
 ```
 
+## 👾 Play in the Browser (HTML Version)
+
+A standalone, single-file HTML5 port is included — no Python or dependencies required.
+
+- **Online:** https://kymizutani.github.io/spaceinvaders/
+- **Local:** open [`docs/index.html`](./docs/index.html) in any modern browser. It works offline as a single file.
+
+Controls match the desktop version (←/→ or A/D to move, Space to fire, P to pause, F for fullscreen), with on-screen touch buttons on touch devices. The high score is kept in the browser's `localStorage`.
+
+## 👾 macOS App
+
+Prebuilt macOS (Apple Silicon) bundles are published as [GitHub Release](https://github.com/kymizutani/spaceinvaders/releases) assets (`SpaceInvaders.dmg` / `SpaceInvaders.app.zip`), not tracked in this source tree. To rebuild from source:
+
+```bash
+./build_macos.sh   # produces dist/SpaceInvaders.app and dist/SpaceInvaders.dmg
+open dist/SpaceInvaders.app
+```
+
 ## 👾 Screenshots
 <img src="./images/screenshot01.png" alt="Screenshot 1" width="400"/><img src="./images/screenshot02.png" alt="Screenshot 2" width="400"/>
 <img src="./images/screenshot03.png" alt="Screenshot 3" width="400"/><img src="./images/screenshot04.png" alt="Screenshot 4" width="400"/>
