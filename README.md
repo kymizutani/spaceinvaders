@@ -18,8 +18,8 @@ python invaders.py
 
 A standalone, single-file HTML5 port is included — no Python or dependencies required.
 
-- **Online:** https://kymizutani.github.io/spaceinvaders/
-- **Local:** open [`docs/index.html`](./docs/index.html) in any modern browser. It works offline as a single file.
+- **Online:** https://kymizutani.github.io/spaceinvaders/space-invaders.html
+- **Local:** open [`docs/space-invaders.html`](./docs/space-invaders.html) in any modern browser. It works offline as a single file.
 
 Controls match the desktop version (←/→ or A/D to move, Space to fire, P to pause, F for fullscreen), with on-screen touch buttons on touch devices. The high score is kept in the browser's `localStorage`.
 
