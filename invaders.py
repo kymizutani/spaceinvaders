@@ -45,7 +45,29 @@ GREEN = (0, 255, 0)
 WHITE = (255, 255, 255)
 RED = (255, 0, 0)
 
-HIGH_SCORE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "highscore.txt")
+def _resource_path(relative):
+    """Path to a bundled resource (works frozen with PyInstaller and in dev)."""
+    base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base, relative)
+
+
+def _high_score_file():
+    if getattr(sys, "frozen", False):
+        # The .app bundle is read-only; store the score in a writable per-user dir.
+        if sys.platform == "darwin":
+            support = os.path.join(
+                os.path.expanduser("~/Library/Application Support"), "SpaceInvaders"
+            )
+        elif sys.platform.startswith("win"):
+            support = os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), "SpaceInvaders")
+        else:
+            support = os.path.join(os.path.expanduser("~/.local/share"), "spaceinvaders")
+        os.makedirs(support, exist_ok=True)
+        return os.path.join(support, "highscore.txt")
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "highscore.txt")
+
+
+HIGH_SCORE_FILE = _high_score_file()
 EXTRA_LIFE_SCORE = 1500
 
 UFO_TIME = 1536             # Frames before UFO appears after initial top row drop or new wave
@@ -349,7 +371,7 @@ class Game:
         pygame.mouse.set_visible(False)
         pygame.display.set_caption("Space Invaders")
         try:
-            icon = pygame.image.load('images/icon.png')
+            icon = pygame.image.load(_resource_path(os.path.join("images", "icon.png")))
             pygame.display.set_icon(icon)
         except OSError:
             pass
@@ -590,7 +612,7 @@ class Game:
                 if event.key == pygame.K_f:
                     pygame.display.toggle_fullscreen()
                     try:
-                        icon = pygame.image.load('images/icon.png')
+                        icon = pygame.image.load(_resource_path(os.path.join("images", "icon.png")))
                         pygame.display.set_icon(icon)
                     except OSError:
                         pass
