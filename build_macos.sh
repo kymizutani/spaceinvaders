@@ -6,6 +6,8 @@ cd "$(dirname "$0")"
 
 PYTHON="${PYTHON:-python3}"
 VENV=".venv"
+# Release version shown in the macOS About dialog; bump together with the release tag.
+VERSION="${VERSION:-1.0.5}"
 
 if [ ! -x "$VENV/bin/python" ]; then
   "$PYTHON" -m venv "$VENV"
@@ -39,6 +41,14 @@ rm -rf build/SpaceInvaders dist/SpaceInvaders dist/SpaceInvaders.app
   --osx-bundle-identifier com.github.martianmr.spaceinvaders \
   --add-data "images/icon.png:images" \
   invaders.py
+
+# PyInstaller defaults CFBundleShortVersionString to 0.0.0 (shown in About);
+# set it (and CFBundleVersion) to the release version before signing.
+PLIST="dist/SpaceInvaders.app/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" "$PLIST" 2>/dev/null \
+  || /usr/libexec/PlistBuddy -c "Add :CFBundleShortVersionString string $VERSION" "$PLIST"
+/usr/libexec/PlistBuddy -c "Set :CFBundleVersion $VERSION" "$PLIST" 2>/dev/null \
+  || /usr/libexec/PlistBuddy -c "Add :CFBundleVersion string $VERSION" "$PLIST"
 
 # Ad-hoc sign so the locally built app launches without a developer ID.
 codesign --force --deep --sign - dist/SpaceInvaders.app
